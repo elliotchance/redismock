@@ -127,7 +127,7 @@ func (m *ClientMock) Keys(pattern string) *redis.StringSliceCmd {
 		return m.client.Keys(pattern)
 	}
 
-	return m.Called().Get(0).(*redis.StringSliceCmd)
+	return m.Called(pattern).Get(0).(*redis.StringSliceCmd)
 }
 
 func (m *ClientMock) Migrate(host, port, key string, db int, timeout time.Duration) *redis.StatusCmd {

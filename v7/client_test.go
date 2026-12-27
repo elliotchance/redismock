@@ -61,6 +61,15 @@ func TestRedisDel(t *testing.T) {
 	assert.Equal(t, int64(0), RedisDeleteKeys(r))
 }
 
+func TestRedisKeys(t *testing.T) {
+	r := redismock.NewMock()
+	keys := []string{"user:1", "user:2"}
+	r.On("Keys", "user:*").Return(redis.NewStringSliceResult(keys, nil))
+
+	assert.Equal(t, keys, r.Keys("user:*").Val())
+	r.AssertExpectations(t)
+}
+
 func TestRedisMGet(t *testing.T) {
 	r := newTestRedis()
 	strs := []string{"value1", "value2"}
